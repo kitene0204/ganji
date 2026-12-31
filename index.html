@@ -90,6 +90,16 @@ summary{cursor:pointer;font-size:19px;padding:6px 0}
 #gear{position:fixed;right:14px;bottom:14px;z-index:5;box-shadow:0 4px 12px rgba(0,0,0,.25);font-size:17px}
 #settings{width:min(560px,94vw);max-height:85vh;border:3px solid var(--line);border-radius:22px;background:var(--paper);color:var(--ink)}
 #settings::backdrop{background:rgba(0,0,0,.4)}
+.tile{cursor:pointer}.tile:hover{transform:translateY(-2px)}
+#big{width:min(420px,94vw);text-align:center;border:4px solid var(--line);border-radius:24px;background:var(--paper);color:var(--ink)}
+#big::backdrop{background:rgba(0,0,0,.5)}
+.bighead{display:flex;justify-content:space-between;align-items:center}
+#bko{font-family:var(--fg),sans-serif;font-size:72px;font-weight:400;line-height:1.2}
+#binfo{font-size:21px;margin:4px 0 10px}
+#pad{width:280px;height:280px;margin:0 auto;border:3px solid var(--accent);border-radius:18px;touch-action:none;
+  background:linear-gradient(#0000 49.6%,#d9a0a0 49.6% 50.4%,#0000 50.4%),linear-gradient(90deg,#0000 49.6%,#d9a0a0 49.6% 50.4%,#0000 50.4%),#fff}
+#pad svg{display:block;margin:0 auto}
+#bmsg{min-height:1.5em;font-size:18px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&family=Black+Han+Sans&family=Nanum+Myeongjo:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/kotrahope@0.1.0/index.css">
@@ -178,6 +188,13 @@ summary{cursor:pointer;font-size:19px;padding:6px 0}
   <button id="again">다른 문제</button>
 </section>
 </main>
+<dialog id="big" aria-label="글자 크게 보기">
+  <div class="bighead"><button id="bprev" aria-label="이전 글자">◀</button><strong id="bko"></strong><button id="bnext" aria-label="다음 글자">▶</button></div>
+  <p id="binfo"></p>
+  <div id="pad"></div>
+  <p id="bmsg" role="status"></p>
+  <p><button id="banim">▶ 획순 보기</button> <button id="bquiz">✏️ 따라 쓰기</button> <button id="bclose">닫기</button></p>
+</dialog>
 <button id="gear" aria-label="설정" aria-haspopup="dialog">⚙️ 설정</button>
 <dialog id="settings" aria-label="설정">
   <h2>꾸미기 설정</h2>
@@ -187,6 +204,7 @@ summary{cursor:pointer;font-size:19px;padding:6px 0}
   <details data-k="fb"><summary>본문 글꼴</summary><div class="picks" id="fb"></div></details>
   <p><button id="reset">처음대로</button> <button id="close">닫기</button></p>
 </dialog>
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.0/dist/hanzi-writer.min.js"></script>
 <script>
 const COLORS=[
  {name:'푸른',word:'파랑',bg:'#3b82d6',soft:'#e3f0fd',text:'#fff'},
@@ -319,6 +337,37 @@ PALETTES.forEach(([n,cat,cs])=>option('pal',n,`<span class="sw">${cs.map(x=>`<i 
 for(const k of ['ft','fg','fb'])FONTS.forEach(([n,f])=>option(k,f,`<span style="font-family:'${f}'">붉은 양 정미</span><small>${n}</small>`));
 // 닫힌 목록의 글꼴은 열 때까지 내려받지 않는다
 paint();
+// 칸을 누르면 크게 보기 + 한자 획순과 따라 쓰기
+const HUN_S=['갑옷 갑','새 을','남녘 병','고무래 정','천간 무','몸 기','별 경','매울 신','북방 임','북방 계'];
+const HUN_B=['아들 자','소 축','범 인','토끼 묘','별 진','뱀 사','낮 오','아닐 미','납 신','닭 유','개 술','돼지 해'];
+const CARDS=[
+  ...S.map((s,k)=>({ko:s,han:SH[k],info:`${HUN_S[k]} · ${COLORS[k>>1].name} (${COLORS[k>>1].word})`})),
+  ...B.map((b,k)=>({ko:b,han:BH[k],info:`${HUN_B[k]} · ${E[k]} ${A[k]}띠`}))];
+let cur=0,writer=null;
+function openCard(n){
+  cur=(n+CARDS.length)%CARDS.length;const c=CARDS[cur];
+  $('bko').textContent=`${c.ko} ${c.han}`;$('binfo').textContent=c.info;$('bmsg').textContent='';
+  if(!$('big').open)$('big').showModal();
+  if(writer){writer.cancelQuiz();writer.pauseAnimation()}
+  $('pad').textContent='';writer=null;
+  if(!window.HanziWriter){$('bmsg').textContent='획순을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';return}
+  writer=HanziWriter.create('pad',c.han,{width:274,height:274,padding:14,showCharacter:false,
+    strokeColor:'#222222',outlineColor:'#dddddd',drawingColor:'#1982c4',drawingWidth:22,delayBetweenStrokes:350,
+    onLoadCharDataError:()=>{$('bmsg').textContent='획순을 불러오지 못했어요.'}});
+  writer.animateCharacter();
+}
+$('banim').onclick=()=>{if(!writer)return;writer.cancelQuiz();$('bmsg').textContent='';writer.animateCharacter()};
+$('bquiz').onclick=()=>{if(!writer)return;$('bmsg').textContent='연한 글자를 따라 획 순서대로 써 보세요.';
+  writer.hideCharacter();
+  writer.quiz({showHintAfterMisses:2,onComplete:()=>{$('bmsg').textContent='🎉 다 썼어요!'}})};
+$('bprev').onclick=()=>openCard(cur-1);$('bnext').onclick=()=>openCard(cur+1);
+$('bclose').onclick=()=>$('big').close();
+$('big').onclick=e=>{if(e.target===$('big'))$('big').close()};
+$('big').onclose=()=>{if(writer){writer.cancelQuiz();writer.pauseAnimation()}};
+[...$('stems').children,...$('branches').children].forEach((t,n)=>{
+  t.setAttribute('role','button');t.tabIndex=0;t.onclick=()=>openCard(n);
+  t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard(n)}};
+});
 $('gear').onclick=()=>$('settings').showModal();
 $('close').onclick=()=>$('settings').close();
 $('settings').onclick=e=>{if(e.target===$('settings'))$('settings').close()};
