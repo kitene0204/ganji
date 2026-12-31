@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무슨 색, 무슨 띠?</title>
+<link rel="icon" href="icon.svg">
+<meta name="claude:search" content="천간지지(60갑자) 학습 웹앱. 연도나 생일을 넣으면 간지와 색, 띠 동물을 알려 준다. 천간 10개의 오방색, 지지 12개의 동물, 60갑자 표와 퀴즈가 있는 알록달록한 수업용 화면.">
+<style>
+@font-face { font-family: 'BMJUA'; src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/BMJUA.woff') format('woff'); font-weight: normal; font-style: normal; font-display: swap; }
+@font-face { font-family: 'BMDOHYEON'; src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/BMDOHYEON.woff') format('woff'); font-weight: normal; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Thin.woff2') format('woff2'); font-weight: 100; font-display: swap; }
+@font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-ExtraLight.woff2') format('woff2'); font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Light.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-ExtraBold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Black.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'OngleipParkDahyeon'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2') format('woff2'); font-weight: normal; font-display: swap; }
+@font-face { font-family: 'OngleipEoyeonce'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105@1.1/Uiyeun.woff') format('woff'); font-weight: normal; font-display: swap; }
+@font-face { font-family: 'OwnglyphYuntaeng'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2608211801@font-160/font-160/%EC%98%A8%EA%B8%80%EC%9E%8E%20%EC%9C%A4%ED%83%B1%EC%B2%B4.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'MitmiFont'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2402_1@1.0/Ownglyph_meetme-Rg.woff2') format('woff2'); font-weight: normal; font-display: swap; }
+@font-face { font-family: 'Mona12'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030023@color-1792-1712/color-1792-1712/Mona12.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Mona12'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030026@color-1792-1713/color-1792-1713/Mona12.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'CookieRun'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/CookieRun-Regular.woff') format('woff'); font-weight: normal; font-display: swap; }
+@font-face { font-family: 'CookieRun'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/CookieRunOTF-Bold00.woff') format('woff'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'CookieRun'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/CookieRunOTF-Black00.woff') format('woff'); font-weight: 900; font-display: swap; }
+:root{--ink:#2b2424;--paper:#fffaf0;--card:#fff;--line:#2b2424;--accent:#1982c4;--on-accent:#fff;--sub:#ffca3a;--ft:'Cafe24Ssurround';--fb:'NanumSquareRound';--fg:'KyoboHand';--c:#c43132;--soft:#fde7e3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fb),"Malgun Gothic",sans-serif;line-height:1.45}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:28px;text-align:center;margin:8px 0 14px}
+h2{font-size:21px;margin:0 0 10px}
+section{background:var(--card);border:2.5px solid var(--line);border-radius:22px;padding:16px;margin-bottom:16px}
+button,input{font:inherit;color:var(--ink)}
+button{cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px}
+button:focus-visible,input:focus-visible{outline:3px solid #2f6fd6;outline-offset:2px}
+input{border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--card)}
+#hero{background:var(--soft);text-align:center}
+.pick{display:flex;gap:8px;justify-content:center;align-items:center}
+.pick input{width:120px;text-align:center;font-size:24px}
+.pick button{font-size:22px;min-width:48px}
+#animal{font-size:110px;line-height:1.1;margin:8px auto 4px;width:170px;height:170px;border-radius:50%;background:var(--c);border:3px solid var(--line);display:grid;place-items:center}
+#title{font-size:32px;margin:6px 0 0}
+#title b{color:var(--c);-webkit-text-stroke:var(--stroke,0) var(--ink)}
+#ganji{font-size:22px;margin:4px 0}
+.note{font-size:14px;opacity:.75;margin:6px 0 0}
+.stems{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.branches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{border:2px solid var(--line);border-radius:14px;padding:8px 2px;text-align:center}
+.tile strong{display:block;font-size:24px;font-weight:400}
+.tile small{font-size:13px}
+.tile.on{box-shadow:0 0 0 4px #ffb400}
+.sixty{display:grid;grid-template-columns:repeat(10,minmax(52px,1fr));gap:4px;overflow-x:auto;padding:4px}
+.sixty button{padding:8px 0;border-radius:10px}
+.sixty button.on{box-shadow:0 0 0 4px #ffb400}
+#qa{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#qa button{font-size:18px;padding:12px}
+#result{min-height:1.5em;margin:10px 0 0;font-size:18px}
+@media(max-width:480px){.stems{grid-template-columns:repeat(5,1fr);gap:4px}.branches{grid-template-columns:repeat(3,1fr)}#title{font-size:26px}}
+h1,h2,#title{font-family:var(--ft),sans-serif;font-weight:400}
+h2{border-bottom:6px solid var(--sub);display:inline-block}
+.tile strong,.sixty button,#ganji,#q{font-family:var(--fg),sans-serif}
+.tile strong{font-size:30px}.sixty button{font-size:19px}#ganji{font-size:27px}#q{font-size:24px}
+#hero .pick button,#again{background:var(--accent);color:var(--on-accent)}
+summary{cursor:pointer;font-size:19px;padding:6px 0}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}
+.picks button.on{box-shadow:0 0 0 4px var(--accent)}
+.picks small{display:block;font:12px "Malgun Gothic",sans-serif;opacity:.7}
+.sw{display:flex;height:18px;border-radius:6px;overflow:hidden;margin-bottom:4px}.sw i{flex:1}
+#history details{border:2px solid var(--line);border-radius:14px;padding:4px 12px;margin:8px 0;background:var(--card)}
+#history summary{font-size:18px}
+#history .tag{display:inline-block;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;margin-right:8px;font-family:var(--fg),sans-serif}
+#history p{margin:6px 0}
+#events{font-size:18px;margin:4px 0}
+#animal{position:relative;isolation:isolate;margin:26px auto 22px;border:6px solid #fff;font-size:100px;
+  box-shadow:0 0 0 4px var(--ink),0 12px 24px rgba(0,0,0,.28),inset 0 0 0 8px rgba(255,255,255,.35),inset 0 -14px 26px rgba(0,0,0,.18)}
+#animal::before,#animal::after{content:"";position:absolute;border-radius:50%;z-index:-1;pointer-events:none}
+/* 금색·천간색이 번갈아 도는 톱니 테두리 */
+#animal::before{inset:-22px;background:repeating-conic-gradient(#ffd34d 0 10deg,var(--c) 10deg 20deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 84%,#000 85%);mask:radial-gradient(closest-side,transparent 84%,#000 85%);
+  filter:drop-shadow(0 0 2px var(--ink));animation:spin 30s linear infinite}
+#animal::after{inset:-14px;border:3px dotted var(--accent);animation:spin 45s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#animal::before,#animal::after{animation:none}}
+#gear{position:fixed;right:14px;bottom:14px;z-index:5;box-shadow:0 4px 12px rgba(0,0,0,.25);font-size:17px}
+#settings{width:min(560px,94vw);max-height:85vh;border:3px solid var(--line);border-radius:22px;background:var(--paper);color:var(--ink)}
+#settings::backdrop{background:rgba(0,0,0,.4)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&family=Black+Han+Sans&family=Nanum+Myeongjo:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/kotrahope@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/maplestory-otf-bold@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/gmarket-sans-medium@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/suit-regular@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/line-seed-kr-bd@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/s-core-dream-3-light@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/nexon-lv1-gothic-otf@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/spoqa-han-sans-neo-regular@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/nanum-square-round@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/tmoney-round-wind-extra-bold@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/korail-round-gothic-bold@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/im-hyemin-bold@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/bmhanna-pro@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/binggrae@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/cafe24-ssurround@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/katuri@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/hs-regular@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/kyobo-hand@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/flower-salt@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/dovemayo-medium@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/yg-jalnan@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/sb-aggro-b@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/gong-gothic-medium@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/cafe24-ohsquare@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/one-mobile-pop@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/maru-buri-regular@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/ridi-batang@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/chosunilbo-myungjo@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/dung-geun-mo@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/neo-dunggeunmo@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+</head>
+<body>
+<main>
+<h1>무슨 색, 무슨 띠?</h1>
+
+<section id="hero" aria-live="polite">
+  <div class="pick">
+    <button id="prev" aria-label="이전 해">◀</button>
+    <input id="year" type="number" min="1" max="9999" aria-label="연도">
+    <button id="next" aria-label="다음 해">▶</button>
+  </div>
+  <div id="animal"></div>
+  <p id="title"></p>
+  <p id="ganji"></p>
+  <p id="events"></p>
+  <p class="note">간지와 띠는 여기서 음력 설날을 기준으로 바뀌어요. (사주에서는 입춘을 기준으로 하기도 해요.)</p>
+</section>
+
+<section>
+  <h2>내 생일로 찾기</h2>
+  <input id="birth" type="date" aria-label="태어난 날 (양력)">
+  <p id="mine" class="note">태어난 날(양력)을 고르면 내 띠를 알려 줘요.</p>
+</section>
+
+<section>
+  <h2>역사 속 간지</h2>
+  <p class="note">사건 이름의 앞 두 글자가 바로 그해의 이름이에요. 눌러서 개요를 읽어 보세요.</p>
+  <div id="history"></div>
+</section>
+
+<section>
+  <h2>천간 10개: 색을 나타내요</h2>
+  <div class="stems" id="stems"></div>
+  <p class="note">두 글자씩 같은 색이에요. 나무(갑·을) 푸른색, 불(병·정) 붉은색, 흙(무·기) 노란색, 쇠(경·신) 흰색, 물(임·계) 검은색.</p>
+</section>
+
+<section>
+  <h2>지지 12개: 동물을 나타내요</h2>
+  <div class="branches" id="branches"></div>
+</section>
+
+<section>
+  <h2>60갑자 표</h2>
+  <div class="sixty" id="sixty"></div>
+  <p class="note">천간과 지지를 하나씩 차례로 짝지으면 60번 만에 처음으로 돌아와요. 칸을 누르면 그 해를 보여 줘요. 60살 생일을 '환갑'이라고 하는 까닭이에요.</p>
+</section>
+
+<section>
+  <h2>퀴즈</h2>
+  <div id="q"></div>
+  <div id="qa"></div>
+  <p id="result" aria-live="polite"></p>
+  <button id="again">다른 문제</button>
+</section>
+</main>
+<button id="gear" aria-label="설정" aria-haspopup="dialog">⚙️ 설정</button>
+<dialog id="settings" aria-label="설정">
+  <h2>꾸미기 설정</h2>
+  <details data-k="pal"><summary>때깔 색 고르기</summary><div class="picks" id="pal"></div></details>
+  <details data-k="ft"><summary>제목 글꼴</summary><div class="picks" id="ft"></div></details>
+  <details data-k="fg"><summary>간지 글자 글꼴</summary><div class="picks" id="fg"></div></details>
+  <details data-k="fb"><summary>본문 글꼴</summary><div class="picks" id="fb"></div></details>
+  <p><button id="reset">처음대로</button> <button id="close">닫기</button></p>
+</dialog>
+<script>
+const COLORS=[
+ {name:'푸른',word:'파랑',bg:'#3b82d6',soft:'#e3f0fd',text:'#fff'},
+ {name:'붉은',word:'빨강',bg:'#d63b3b',soft:'#fde7e3',text:'#fff'},
+ {name:'황금',word:'노랑',bg:'#f5c518',soft:'#fff4c9',text:'#2b2424'},
+ {name:'흰',word:'하양',bg:'#ffffff',soft:'#f1f1f4',text:'#2b2424'},
+ {name:'검은',word:'검정',bg:'#3a3a44',soft:'#e2e2e8',text:'#fff'}];
+const S=[...'갑을병정무기경신임계'], SH=[...'甲乙丙丁戊己庚辛壬癸'];
+const B=[...'자축인묘진사오미신유술해'], BH=[...'子丑寅卯辰巳午未申酉戌亥'];
+const A=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+const E=['🐭','🐮','🐯','🐰','🐲','🐍','🐴','🐑','🐵','🐔','🐶','🐷'];
+const $=i=>document.getElementById(i);
+const mod=(n,m)=>((n%m)+m)%m;
+const info=y=>{const s=mod(y-4,10),b=mod(y-4,12);return{y,s,b,c:COLORS[s>>1],name:S[s]+B[b],hanja:SH[s]+BH[b]}};
+const now=new Date();
+let year=now.getMonth()>=10?now.getFullYear()+1:now.getFullYear();
+
+function show(y,typing){
+  if(!Number.isInteger(y)||y<1||y>9999)return;
+  year=y;const i=info(y);
+  if(!typing)$('year').value=y;
+  $('hero').style.setProperty('--c',i.c.bg);
+  $('hero').style.background=i.c.soft;
+  $('animal').textContent=E[i.b];
+  const light=i.s>>1===2||i.s>>1===3;
+  $('title').innerHTML=`${y}년은 <b style="--stroke:${light?'1px':'0'}">${i.c.name} ${A[i.b]}</b>의 해`;
+  $('ganji').textContent=`${i.name}년 (${i.hanja}年)  ·  ${S[i.s]} = ${i.c.word}, ${B[i.b]} = ${A[i.b]}`;
+  const hit=EVENTS.filter(e=>e[0]===y).map(e=>e[1]);
+  $('events').textContent=hit.length?`📜 이 해의 사건: ${hit.join(', ')}`:'';
+  [...$('stems').children].forEach((e,k)=>e.classList.toggle('on',k===i.s));
+  [...$('branches').children].forEach((e,k)=>e.classList.toggle('on',k===i.b));
+  [...$('sixty').children].forEach((e,k)=>e.classList.toggle('on',k===mod(y-4,60)));
+}
+const EVENTS=[[1453, "계유정난", "수양대군(뒤의 세조)이 김종서 등을 없애고 권력을 잡았어요."], [1498, "무오사화", "연산군 때, 김종직이 쓴 「조의제문」을 문제 삼아 사림 선비들이 큰 화를 입었어요."], [1504, "갑자사화", "연산군이 어머니 폐비 윤씨의 일을 알게 된 뒤 관련된 신하들을 벌했어요."], [1519, "기묘사화", "중종 때 개혁을 이끌던 조광조와 사림이 반대 세력에게 밀려났어요."], [1545, "을사사화", "명종이 왕위에 오른 뒤 왕실 외척끼리 다투면서 많은 선비가 피해를 입었어요."], [1592, "임진왜란", "일본이 조선을 침략했어요. 이순신의 수군과 곳곳의 의병이 맞서 싸웠어요."], [1597, "정유재란", "일본이 다시 쳐들어왔어요. 이순신은 명량에서 적은 배로 큰 승리를 거두었어요."], [1627, "정묘호란", "후금이 쳐들어왔고, 형제 관계를 맺기로 하고 전쟁을 멈췄어요."], [1636, "병자호란", "청이 쳐들어왔어요. 인조는 남한산성에서 버티다 삼전도에서 항복했어요."], [1801, "신유박해", "나라에서 천주교를 금하며 많은 신자를 처벌했어요."], [1839, "기해박해", "천주교 신자와 프랑스 선교사들이 처형됐어요."], [1866, "병인양요", "천주교 박해를 구실로 프랑스군이 강화도에 쳐들어와 외규장각 도서를 가져갔어요."], [1871, "신미양요", "제너럴셔먼호 사건을 구실로 미국군이 강화도에 쳐들어왔어요."], [1882, "임오군란", "신식 군대에 비해 차별받던 구식 군인들이 들고일어났어요."], [1884, "갑신정변", "김옥균 등 급진 개화파가 새 정부를 세우려 했지만 3일 만에 실패했어요."], [1894, "갑오개혁", "신분제를 없애는 등 나라의 여러 제도를 새롭게 고쳤어요."], [1895, "을미사변", "일본이 경복궁에 침입해 명성황후를 시해했어요."], [1905, "을사늑약", "일본이 강제로 조약을 맺어 대한제국의 외교권을 빼앗았어요."], [1910, "경술국치", "일본에 나라의 주권을 빼앗긴 치욕의 사건이에요."], [1919, "기미독립선언", "독립선언서를 발표하고 전국에서 3·1 운동이 일어났어요."], [1920, "경신참변", "일본군이 간도의 한인 마을을 공격해 많은 사람을 학살했어요."]];
+function tile(big,small,c){
+  const d=document.createElement('div');d.className='tile';
+  if(c){d.style.background=c.bg;d.style.color=c.text}
+  d.innerHTML=`<strong>${big}</strong><small>${small}</small>`;return d;
+}
+S.forEach((s,k)=>{const c=COLORS[k>>1];$('stems').append(tile(s,`${SH[k]}<br>${c.word}`,c))});
+B.forEach((b,k)=>$('branches').append(tile(`${E[k]} ${b}`,`${BH[k]} · ${A[k]}`)));
+for(let n=0;n<60;n++){
+  const i=info(n+4),btn=document.createElement('button');
+  btn.textContent=i.name;btn.style.background=i.c.bg;btn.style.color=i.c.text;
+  // 지금 보는 해에서 가장 가까운 같은 간지의 해로 이동
+  btn.onclick=()=>{let d=mod(n-mod(year-4,60),60);if(d>30)d-=60;show(year+d);$('hero').scrollIntoView({behavior:'smooth'})};
+  $('sixty').append(btn);
+}
+for(const [y,n,desc] of EVENTS){
+  const i=info(y),d=document.createElement('details');
+  d.innerHTML=`<summary><span class="tag" style="background:${i.c.bg};color:${i.c.text}">${y}</span><b>${n.slice(0,2)}</b>${n.slice(2)}</summary><p>${desc}</p><p class="note">${y}년 = ${i.name}년, ${i.c.name} ${A[i.b]}의 해</p>`;
+  const go=document.createElement('button');go.textContent='이 해 보기';
+  go.onclick=()=>{show(y);$('hero').scrollIntoView({behavior:'smooth'})};
+  d.append(go);$('history').append(d);
+}
+$('prev').onclick=()=>show(year-1);
+$('next').onclick=()=>show(year+1);
+$('year').oninput=e=>{if(e.target.value.length===4)show(Number(e.target.value),true)};
+$('year').onchange=e=>show(Number(e.target.value));
+
+// 양력 날짜 -> 음력(설날 기준) 연도
+function lunarYear(date){
+  const parts=new Intl.DateTimeFormat('en-u-ca-chinese',{year:'numeric',month:'numeric',day:'numeric',timeZone:'Asia/Seoul'}).formatToParts(date);
+  const p=parts.find(x=>x.type==='relatedYear');
+  return p?Number(p.value):null;
+}
+$('birth').onchange=e=>{
+  if(!e.target.value)return;
+  const d=new Date(e.target.value+'T12:00:00+09:00');
+  let y=null;try{y=lunarYear(d)}catch(err){}
+  if(!y){$('mine').textContent='이 기기에서는 음력 계산이 안 돼요. 위에서 태어난 해를 넣어 보세요.';return}
+  const i=info(y);
+  $('mine').textContent=`${i.name}년생, ${i.c.name} ${A[i.b]}띠예요! ${E[i.b]}`+(y!==d.getFullYear()?` (설날 전이라 ${y}년의 띠예요)`:'');
+  show(y);
+};
+
+function quiz(){
+  const y=2000+Math.floor(Math.random()*60),i=info(y);
+  $('q').textContent=`'${i.name}년'은 무슨 색 무슨 동물의 해일까요?`;
+  $('result').textContent='';$('qa').textContent='';
+  const answer=`${i.c.name} ${A[i.b]}`,set=new Set([answer]);
+  while(set.size<4){
+    const r=Math.random();
+    const c=r<.4?i.c:COLORS[Math.floor(Math.random()*5)];
+    const a=r>.6?A[i.b]:A[Math.floor(Math.random()*12)];
+    set.add(`${c.name} ${a}`);
+  }
+  [...set].sort(()=>Math.random()-.5).forEach(t=>{
+    const btn=document.createElement('button');btn.textContent=t;
+    btn.onclick=()=>{$('result').textContent=t===answer?`정답이에요! ${E[i.b]}`:`아쉬워요. ${S[i.s]}의 색과 ${B[i.b]}의 동물을 다시 찾아보세요.`};
+    $('qa').append(btn);
+  });
+}
+$('again').onclick=quiz;
+quiz();
+const saved=window.claude?.hot?.data;
+show(saved?.year??year);
+window.claude?.hot?.snapshot(()=>({year}));
+
+// 꾸미기: 때깔 팔레트와 눈누 글꼴
+const PALETTES=[["솜사탕", "파스텔", ["#FFD6E0", "#FFEFCF", "#C1E7E3", "#B8C0FF"]], ["봄소풍", "파스텔", ["#FBF8CC", "#FDE4CF", "#FFCFD2", "#CFBAF0"]], ["민트라떼", "파스텔", ["#E3FDFD", "#CBF1F5", "#A6E3E9", "#71C9CE"]], ["라벤더", "파스텔", ["#F5EFFF", "#E5D9F2", "#CDC1FF", "#A294F9"]], ["복숭아", "파스텔", ["#FFF2EB", "#FFE8CD", "#FFD6BA", "#FFB4A2"]], ["노을", "따뜻한", ["#FFCDB2", "#FFB4A2", "#E5989B", "#6D6875"]], ["귤밭", "따뜻한", ["#FFF3E2", "#FFC26F", "#F49D1A", "#8E3200"]], ["테라코타", "따뜻한", ["#F4EDE4", "#E9C46A", "#E76F51", "#264653"]], ["가을숲", "따뜻한", ["#FEFAE0", "#DDA15E", "#BC6C25", "#283618"]], ["시나몬", "따뜻한", ["#FAF3E0", "#EABF9F", "#B85C38", "#2D2424"]], ["바다", "차가운", ["#CAF0F8", "#90E0EF", "#0096C7", "#023E8A"]], ["북극", "차가운", ["#F1F6F9", "#9BA4B5", "#394867", "#212A3E"]], ["새벽", "차가운", ["#E0E7FF", "#A5B4FC", "#6366F1", "#1E1B4B"]], ["빙하", "차가운", ["#EEF5FF", "#B4D4FF", "#86B6F6", "#176B87"]], ["팝콘", "비비드", ["#FFBE0B", "#FB5607", "#FF006E", "#8338EC"]], ["놀이터", "비비드", ["#06D6A0", "#FFD166", "#EF476F", "#118AB2"]], ["형광펜", "비비드", ["#F9F871", "#FFC75F", "#FF9671", "#845EC2"]], ["크레파스", "비비드", ["#FFFFFF", "#FF595E", "#FFCA3A", "#1982C4"]], ["오래된 사진", "빈티지", ["#EDE0D4", "#DDB892", "#B08968", "#7F5539"]], ["다방", "빈티지", ["#F6E7D8", "#F68989", "#C65D7B", "#874356"]], ["필름", "빈티지", ["#F8EDE3", "#BDD2B6", "#A2B29F", "#798777"]], ["우편함", "빈티지", ["#F2E8CF", "#E9D8A6", "#BB3E03", "#005F73"]], ["한밤", "다크", ["#222831", "#393E46", "#00ADB5", "#EEEEEE"]], ["네온시티", "다크", ["#0F0E17", "#2E2A4F", "#FF8906", "#F25F4C"]], ["딥포레스트", "다크", ["#0B2B26", "#163832", "#235347", "#8EB69B"]], ["우주", "다크", ["#0D1B2A", "#1B263B", "#415A77", "#E0E1DD"]], ["새싹", "자연", ["#F1F8E8", "#D8EFD3", "#95D2B3", "#55AD9B"]], ["숲길", "자연", ["#DAD7CD", "#A3B18A", "#588157", "#3A5A40"]], ["모래사장", "자연", ["#F2E9E4", "#C9ADA7", "#9A8C98", "#4A4E69"]], ["하늘정원", "자연", ["#F7F9F2", "#C4E1C1", "#89C2D9", "#3D5A80"]], ["칠판", "교실", ["#F5F1E3", "#FFD166", "#3E7C59", "#2F3E46"]], ["공책", "교실", ["#FFFDF7", "#E8EEF7", "#4A6FA5", "#1F2937"]], ["급식시간", "교실", ["#FFF8E7", "#FFB703", "#FB8500", "#219EBC"]], ["알림장", "교실", ["#FEF9EF", "#FFCB77", "#FE6D73", "#227C9D"]]];
+const FONTS=[["배민 주아", "BMJUA"], ["배민 도현", "BMDOHYEON"], ["희조이", "Heejoy"], ["온글잎 박다현", "OngleipParkDahyeon"], ["온글잎 의연", "OngleipEoyeonce"], ["온글잎 윤탱", "OwnglyphYuntaeng"], ["온글잎 밋미", "MitmiFont"], ["Mona12", "Mona12"], ["쿠키런", "CookieRun"], ["코트라 희망체", "KOTRAHOPE"], ["메이플스토리체", "MaplestoryOTFBold"], ["G마켓 산스", "GmarketSansMedium"], ["수트 SUIT", "SUIT-Regular"], ["LINE Seed", "LINESeedKR-Bd"], ["에스코어 드림", "S-CoreDream-3Light"], ["넥슨 Lv.1 고딕", "NEXON Lv1 Gothic OTF"], ["스포카 한 산스 네오", "SpoqaHanSansNeo-Regular"], ["나눔스퀘어라운드", "NanumSquareRound"], ["티머니 둥근바람", "TmoneyRoundWindExtraBold"], ["코레일 둥근고딕", "KorailRoundGothicBold"], ["IM혜민체", "IM_Hyemin-Bold"], ["배민 한나체 Pro", "BMHANNAPro"], ["빙그레체", "Binggrae"], ["카페24 써라운드", "Cafe24Ssurround"], ["엄마까투리체", "Katuri"], ["HS산토끼체", "HS-Regular"], ["교보 손글씨", "KyoboHand"], ["꽃소금체", "FlowerSalt"], ["둘기마요", "Dovemayo-Medium"], ["여기어때 잘난체", "yg-jalnan"], ["어그로체", "SBAggroB"], ["이사만루", "GongGothicMedium"], ["카페24 아네모네", "Cafe24Ohsquare"], ["원스토어 모바일POP", "ONE-Mobile-POP"], ["마루 부리", "MaruBuri-Regular"], ["리디바탕", "RIDIBatang"], ["조선일보명조", "Chosunilbo_myungjo"], ["둥근모꼴", "DungGeunMo"], ["Neo둥근모", "NeoDunggeunmo"], ["프리텐다드", "Pretendard"], ["나눔손글씨 펜", "Nanum Pen Script"], ["검은고딕", "Black Han Sans"], ["나눔명조", "Nanum Myeongjo"]];
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lum=h=>{const [r,g,b]=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const sat=h=>{const a=rgb(h),M=Math.max(...a),m=Math.min(...a);return M?(M-m)/M:0};
+const ratio=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return (x+.05)/(y+.05)};
+const mix=(a,b,t)=>'#'+rgb(a).map((v,i)=>Math.round(v+(rgb(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
+const look={pal:'크레파스',ft:'Cafe24Ssurround',fg:'KyoboHand',fb:'NanumSquareRound'};
+try{Object.assign(look,JSON.parse(localStorage.getItem('ganji-look')||'{}'))}catch(e){}
+function paint(){
+  const p=PALETTES.find(x=>x[0]===look.pal)||PALETTES[0];
+  const c=[...p[2]].sort((a,b)=>lum(b)-lum(a)),dark=p[1]==='다크';
+  const bg=dark?c[3]:c[0];let ink=dark?c[0]:c[3];
+  for(let t=.2;ratio(ink,bg)<7&&t<=1;t+=.2)ink=mix(ink,dark?'#ffffff':'#000000',t);
+  const [accent,sub]=sat(c[1])>=sat(c[2])?[c[1],c[2]]:[c[2],c[1]];
+  const set=(k,v)=>document.documentElement.style.setProperty(k,v);
+  set('--paper',bg);set('--ink',ink);set('--line',ink);
+  set('--card',mix(bg,'#ffffff',dark?.08:.7));
+  set('--accent',accent);set('--sub',sub);
+  set('--on-accent',ratio(accent,'#ffffff')>=ratio(accent,'#1a1a1a')?'#ffffff':'#1a1a1a');
+  for(const k of ['ft','fg','fb'])set('--'+k,`'${look[k]}'`);
+  for(const k in look)for(const b of $(k).children)b.classList.toggle('on',b.dataset.v===look[k]);
+  try{localStorage.setItem('ganji-look',JSON.stringify(look))}catch(e){}
+}
+function option(box,value,html){
+  const b=document.createElement('button');b.dataset.v=value;b.innerHTML=html;
+  b.onclick=()=>{look[box]=value;paint()};$(box).append(b);
+}
+PALETTES.forEach(([n,cat,cs])=>option('pal',n,`<span class="sw">${cs.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${n}<small>${cat}</small>`));
+for(const k of ['ft','fg','fb'])FONTS.forEach(([n,f])=>option(k,f,`<span style="font-family:'${f}'">붉은 양 정미</span><small>${n}</small>`));
+// 닫힌 목록의 글꼴은 열 때까지 내려받지 않는다
+paint();
+$('gear').onclick=()=>$('settings').showModal();
+$('close').onclick=()=>$('settings').close();
+$('settings').onclick=e=>{if(e.target===$('settings'))$('settings').close()};
+const DEFAULT={pal:'크레파스',ft:'Cafe24Ssurround',fg:'KyoboHand',fb:'NanumSquareRound'};
+$('reset').onclick=()=>{Object.assign(look,DEFAULT);paint()};
+</script>
+</body>
+</html>
